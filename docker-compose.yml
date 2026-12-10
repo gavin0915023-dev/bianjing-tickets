@@ -1,0 +1,264 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ticketing-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --max-connections=500
+      - --innodb-buffer-pool-size=1G
+      - --innodb-buffer-pool-instances=4
+      - --innodb-redo-log-capacity=512M
+      - --innodb-flush-log-at-trx-commit=1
+      - --sync-binlog=1
+      - --innodb-lock-wait-timeout=30
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --slow-query-log=1
+      - --long-query-time=0.2
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_DATABASE: ${MYSQL_DB:-scenic_ticketing}
+      MYSQL_USER: ${MYSQL_USER:-ticketing_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1800M
+    networks:
+      - ticketing-net
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: ticketing-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--requirepass", "${REDIS_PASSWORD:?REDIS_PASSWORD is required}"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - redis_data:/data
+      - ./ops/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_PASSWORD redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    deploy:
+      resources:
+        limits:
+          memory: 640M
+    networks:
+      - ticketing-net
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: ticketing-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-ticketing}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit vm_memory_high_watermark 0.7"
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:15672:15672"
+      - "127.0.0.1:15673:5672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+    networks:
+      - ticketing-net
+
+  app-1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: scenic-ticketing:1.0.0
+    container_name: ticketing-app-1
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      APP_INSTANCE_ID: app-1
+      APP_WORKER_ID: "1"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DB: ${MYSQL_DB:-scenic_ticketing}
+      MYSQL_USER: ${MYSQL_USER:-ticketing_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:-ticketing}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?DATA_ENCRYPTION_KEY is required}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?PAYMENT_WEBHOOK_SECRET is required}
+      ADMIN_BOOTSTRAP_USERNAME: ${ADMIN_BOOTSTRAP_USERNAME:-admin}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?ADMIN_BOOTSTRAP_PASSWORD is required}
+      HIKARI_MAX_POOL: ${HIKARI_MAX_POOL:-40}
+      RABBIT_PREFETCH: ${RABBIT_PREFETCH:-10}
+      RABBIT_CONCURRENCY: ${RABBIT_CONCURRENCY:-2}
+      RABBIT_MAX_CONCURRENCY: ${RABBIT_MAX_CONCURRENCY:-3}
+      ORDER_EXPIRE_SECONDS: ${ORDER_EXPIRE_SECONDS:-900}
+      RL_PUBLIC_IP_RPS: ${RL_PUBLIC_IP_RPS:-5000}
+      RL_PUBLIC_IP_BURST: ${RL_PUBLIC_IP_BURST:-10000}
+      TZ: Asia/Shanghai
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    networks:
+      - ticketing-net
+
+  app-2:
+    image: scenic-ticketing:1.0.0
+    container_name: ticketing-app-2
+    restart: unless-stopped
+    depends_on:
+      app-1:
+        condition: service_healthy
+    environment:
+      APP_INSTANCE_ID: app-2
+      APP_WORKER_ID: "2"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DB: ${MYSQL_DB:-scenic_ticketing}
+      MYSQL_USER: ${MYSQL_USER:-ticketing_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:-ticketing}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?DATA_ENCRYPTION_KEY is required}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?PAYMENT_WEBHOOK_SECRET is required}
+      ADMIN_BOOTSTRAP_USERNAME: ${ADMIN_BOOTSTRAP_USERNAME:-admin}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?ADMIN_BOOTSTRAP_PASSWORD is required}
+      HIKARI_MAX_POOL: ${HIKARI_MAX_POOL:-40}
+      RABBIT_PREFETCH: ${RABBIT_PREFETCH:-10}
+      RABBIT_CONCURRENCY: ${RABBIT_CONCURRENCY:-2}
+      RABBIT_MAX_CONCURRENCY: ${RABBIT_MAX_CONCURRENCY:-3}
+      ORDER_EXPIRE_SECONDS: ${ORDER_EXPIRE_SECONDS:-900}
+      RL_PUBLIC_IP_RPS: ${RL_PUBLIC_IP_RPS:-5000}
+      RL_PUBLIC_IP_BURST: ${RL_PUBLIC_IP_BURST:-10000}
+      TZ: Asia/Shanghai
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    networks:
+      - ticketing-net
+
+  app-3:
+    image: scenic-ticketing:1.0.0
+    container_name: ticketing-app-3
+    restart: unless-stopped
+    depends_on:
+      app-1:
+        condition: service_healthy
+    environment:
+      APP_INSTANCE_ID: app-3
+      APP_WORKER_ID: "3"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DB: ${MYSQL_DB:-scenic_ticketing}
+      MYSQL_USER: ${MYSQL_USER:-ticketing_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:-ticketing}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?DATA_ENCRYPTION_KEY is required}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?PAYMENT_WEBHOOK_SECRET is required}
+      ADMIN_BOOTSTRAP_USERNAME: ${ADMIN_BOOTSTRAP_USERNAME:-admin}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?ADMIN_BOOTSTRAP_PASSWORD is required}
+      HIKARI_MAX_POOL: ${HIKARI_MAX_POOL:-40}
+      RABBIT_PREFETCH: ${RABBIT_PREFETCH:-10}
+      RABBIT_CONCURRENCY: ${RABBIT_CONCURRENCY:-2}
+      RABBIT_MAX_CONCURRENCY: ${RABBIT_MAX_CONCURRENCY:-3}
+      ORDER_EXPIRE_SECONDS: ${ORDER_EXPIRE_SECONDS:-900}
+      RL_PUBLIC_IP_RPS: ${RL_PUBLIC_IP_RPS:-5000}
+      RL_PUBLIC_IP_BURST: ${RL_PUBLIC_IP_BURST:-10000}
+      TZ: Asia/Shanghai
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    networks:
+      - ticketing-net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: ticketing-nginx
+    restart: unless-stopped
+    depends_on:
+      app-1:
+        condition: service_healthy
+      app-2:
+        condition: service_healthy
+      app-3:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+      - "8081:81"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/healthz | grep -q UP"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+    networks:
+      - ticketing-net
+
+volumes:
+  mysql_data:
+  redis_data:
+  rabbitmq_data:
+
+networks:
+  ticketing-net:
+    name: ticketing-net
+    driver: bridge

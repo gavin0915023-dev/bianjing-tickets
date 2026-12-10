@@ -1,0 +1,14 @@
+[
+  {
+    "ts": "2026-12-08T19:23:34.174590",
+    "error": "invalid literal for int() with base 10: 'messages_ready'"
+  },
+  {
+    "ts": "2026-12-08T19:23:42.921717",
+    "error": "invalid literal for int() with base 10: 'messages_ready'"
+  },
+  {
+    "ts": "2026-12-08T19:23:50.775339",
+    "error": "invalid literal for int() with base 10: 'messages_ready'"
+  }
+]

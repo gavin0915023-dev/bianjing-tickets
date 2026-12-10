@@ -1,0 +1,146 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  tomcat:
+    accept-count: 1000
+    max-connections: 10000
+    keep-alive-timeout: 30s
+    max-keep-alive-requests: 1000
+
+spring:
+  application:
+    name: scenic-ticketing
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:scenic_ticketing}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&cachePrepStmts=true&prepStmtCacheSize=256&prepStmtCacheSqlLimit=2048
+    username: ${MYSQL_USER:ticketing_app}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: scenic-hikari
+      maximum-pool-size: ${HIKARI_MAX_POOL:40}
+      minimum-idle: ${HIKARI_MIN_IDLE:10}
+      connection-timeout: 5000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      validation-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: Asia/Shanghai
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+    validate-on-migrate: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2000ms
+      connect-timeout: 2000ms
+      lettuce:
+        shutdown-timeout: 200ms
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:ticketing}
+    password: ${RABBITMQ_PASSWORD:}
+    connection-timeout: 3000ms
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+      reply-timeout: 5000ms
+      retry:
+        enabled: true
+        initial-interval: 250ms
+        max-attempts: 2
+        multiplier: 2.0
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: ${RABBIT_PREFETCH:50}
+        concurrency: ${RABBIT_CONCURRENCY:4}
+        max-concurrency: ${RABBIT_MAX_CONCURRENCY:8}
+        default-requeue-rejected: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      instance: ${APP_INSTANCE_ID:app-local}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  instance-id: ${APP_INSTANCE_ID:app-local}
+  worker-id: ${APP_WORKER_ID:1}
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    jwt-expiration-seconds: ${JWT_EXPIRATION_SECONDS:7200}
+    data-encryption-key: ${DATA_ENCRYPTION_KEY:}
+    payment-webhook-secret: ${PAYMENT_WEBHOOK_SECRET:}
+    replay-window-seconds: ${REPLAY_WINDOW_SECONDS:300}
+    admin-bootstrap-username: ${ADMIN_BOOTSTRAP_USERNAME:admin}
+    admin-bootstrap-password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+    strict-secret-validation: ${STRICT_SECRET_VALIDATION:true}
+  order:
+    expire-seconds: ${ORDER_EXPIRE_SECONDS:900}
+    orphan-reservation-age-seconds: ${ORPHAN_RESERVATION_AGE_SECONDS:45}
+    rush-confirm-timeout-ms: ${RUSH_CONFIRM_TIMEOUT_MS:3000}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    read-per-user-rps: ${RL_READ_USER_RPS:60}
+    read-per-user-burst: ${RL_READ_USER_BURST:120}
+    write-per-user-rps: ${RL_WRITE_USER_RPS:20}
+    write-per-user-burst: ${RL_WRITE_USER_BURST:40}
+    auth-per-ip-user-rps: ${RL_AUTH_RPS:5}
+    auth-per-ip-user-burst: ${RL_AUTH_BURST:15}
+    public-per-ip-rps: ${RL_PUBLIC_IP_RPS:2000}
+    public-per-ip-burst: ${RL_PUBLIC_IP_BURST:4000}
+  scheduling:
+    enabled: ${APP_SCHEDULING_ENABLED:true}
+    outbox-relay-ms: 1000
+    timeout-fallback-ms: 5000
+    reconciliation-ms: 60000
+    alert-check-ms: 15000
+
+logging:
+  level:
+    root: INFO
+    com.scenic.ticketing: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%level] [%X{instanceId:-local}] [%X{requestId:--}] %logger{36} - %msg%n"

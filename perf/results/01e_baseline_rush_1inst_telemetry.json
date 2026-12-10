@@ -1,0 +1,212 @@
+[
+  {
+    "ts": "2026-12-10T12:24:56.868049",
+    "docker": {
+      "ticketing-app-3": {
+        "cpu": "137.74%",
+        "mem": "679.6MiB / 768MiB",
+        "memPct": "88.49%"
+      },
+      "ticketing-app-2": {
+        "cpu": "131.09%",
+        "mem": "671.9MiB / 768MiB",
+        "memPct": "87.48%"
+      },
+      "ticketing-app-1": {
+        "cpu": "473.03%",
+        "mem": "766.1MiB / 768MiB",
+        "memPct": "99.75%"
+      },
+      "ticketing-mysql": {
+        "cpu": "46.06%",
+        "mem": "678.1MiB / 1.758GiB",
+        "memPct": "37.67%"
+      },
+      "ticketing-rabbitmq": {
+        "cpu": "276.79%",
+        "mem": "261.1MiB / 1GiB",
+        "memPct": "25.49%"
+      },
+      "ticketing-nginx": {
+        "cpu": "28.47%",
+        "mem": "47.76MiB / 128MiB",
+        "memPct": "37.31%"
+      },
+      "ticketing-redis": {
+        "cpu": "8.37%",
+        "mem": "13.65MiB / 640MiB",
+        "memPct": "2.13%"
+      }
+    },
+    "mysql": {
+      "Innodb_rows_inserted": "4116",
+      "Questions": "86733",
+      "Threads_connected": "117",
+      "Threads_running": "9"
+    },
+    "redis": {
+      "connected_clients": "4",
+      "used_memory_human": "4.18M",
+      "total_commands_processed": "1327458",
+      "instantaneous_ops_per_sec": "11277"
+    },
+    "rabbitmq": {
+      "ticket.order.create.dlq": {
+        "ready": 0,
+        "unacked": 0
+      },
+      "ticket.order.timeout.delay.queue": {
+        "ready": 151,
+        "unacked": 0
+      },
+      "ticket.order.timeout.queue": {
+        "ready": 0,
+        "unacked": 0
+      },
+      "ticket.order.create.queue": {
+        "ready": 2131,
+        "unacked": 90
+      }
+    }
+  },
+  {
+    "ts": "2026-12-10T12:25:05.836691",
+    "docker": {
+      "ticketing-app-3": {
+        "cpu": "0.81%",
+        "mem": "687.6MiB / 768MiB",
+        "memPct": "89.53%"
+      },
+      "ticketing-app-2": {
+        "cpu": "6.02%",
+        "mem": "677.5MiB / 768MiB",
+        "memPct": "88.22%"
+      },
+      "ticketing-app-1": {
+        "cpu": "0.35%",
+        "mem": "764.5MiB / 768MiB",
+        "memPct": "99.55%"
+      },
+      "ticketing-mysql": {
+        "cpu": "8.79%",
+        "mem": "682.5MiB / 1.758GiB",
+        "memPct": "37.92%"
+      },
+      "ticketing-rabbitmq": {
+        "cpu": "2.39%",
+        "mem": "228.7MiB / 1GiB",
+        "memPct": "22.34%"
+      },
+      "ticketing-nginx": {
+        "cpu": "0.02%",
+        "mem": "51.08MiB / 128MiB",
+        "memPct": "39.90%"
+      },
+      "ticketing-redis": {
+        "cpu": "0.42%",
+        "mem": "15.29MiB / 640MiB",
+        "memPct": "2.39%"
+      }
+    },
+    "mysql": {
+      "Innodb_rows_inserted": "4769",
+      "Questions": "91582",
+      "Threads_connected": "117",
+      "Threads_running": "10"
+    },
+    "redis": {
+      "connected_clients": "4",
+      "used_memory_human": "5.22M",
+      "total_commands_processed": "1341036",
+      "instantaneous_ops_per_sec": "0"
+    },
+    "rabbitmq": {
+      "ticket.order.create.dlq": {
+        "ready": 0,
+        "unacked": 0
+      },
+      "ticket.order.timeout.delay.queue": {
+        "ready": 299,
+        "unacked": 0
+      },
+      "ticket.order.timeout.queue": {
+        "ready": 0,
+        "unacked": 0
+      },
+      "ticket.order.create.queue": {
+        "ready": 2303,
+        "unacked": 90
+      }
+    }
+  },
+  {
+    "ts": "2026-12-10T12:25:13.894129",
+    "docker": {
+      "ticketing-app-3": {
+        "cpu": "0.59%",
+        "mem": "688.6MiB / 768MiB",
+        "memPct": "89.66%"
+      },
+      "ticketing-app-2": {
+        "cpu": "0.92%",
+        "mem": "678MiB / 768MiB",
+        "memPct": "88.29%"
+      },
+      "ticketing-app-1": {
+        "cpu": "6.40%",
+        "mem": "764MiB / 768MiB",
+        "memPct": "99.48%"
+      },
+      "ticketing-mysql": {
+        "cpu": "1.32%",
+        "mem": "682.1MiB / 1.758GiB",
+        "memPct": "37.89%"
+      },
+      "ticketing-rabbitmq": {
+        "cpu": "6.42%",
+        "mem": "223.7MiB / 1GiB",
+        "memPct": "21.84%"
+      },
+      "ticketing-nginx": {
+        "cpu": "5.01%",
+        "mem": "48.27MiB / 128MiB",
+        "memPct": "37.71%"
+      },
+      "ticketing-redis": {
+        "cpu": "0.62%",
+        "mem": "16.04MiB / 640MiB",
+        "memPct": "2.51%"
+      }
+    },
+    "mysql": {
+      "Innodb_rows_inserted": "4975",
+      "Questions": "94525",
+      "Threads_connected": "117",
+      "Threads_running": "11"
+    },
+    "redis": {
+      "connected_clients": "4",
+      "used_memory_human": "5.25M",
+      "total_commands_processed": "1341947",
+      "instantaneous_ops_per_sec": "49"
+    },
+    "rabbitmq": {
+      "ticket.order.create.dlq": {
+        "ready": 0,
+        "unacked": 0
+      },
+      "ticket.order.timeout.delay.queue": {
+        "ready": 299,
+        "unacked": 0
+      },
+      "ticket.order.timeout.queue": {
+        "ready": 0,
+        "unacked": 0
+      },
+      "ticket.order.create.queue": {
+        "ready": 2303,
+        "unacked": 90
+      }
+    }
+  }
+]

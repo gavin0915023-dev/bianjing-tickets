@@ -1,0 +1,10 @@
+target/
+.env
+backups/
+perf/k6/tokens.json
+**/__pycache__/
+*.pyc
+*.log
+.idea/
+*.iml
+.DS_Store

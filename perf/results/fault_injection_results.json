@@ -1,0 +1,193 @@
+[
+  {
+    "test": "01_hot_stock_400_threads_on_100_tickets_and_duplicate_idem",
+    "passed": true,
+    "details": {
+      "sessionId": 284,
+      "accepted202": 100,
+      "idempotent200": 18,
+      "soldOut409": 282,
+      "otherErrors": 0,
+      "invariants": {
+        "total": 100,
+        "available": 0,
+        "reserved": 100,
+        "sold": 0,
+        "pendingOrders": 100,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "02_concurrent_pay_cancel_refund_dup_cb_race_on_20_orders",
+    "passed": true,
+    "details": {
+      "sessionId": 285,
+      "illegalStates": 0,
+      "duplicateRefunds": 0,
+      "invariants": {
+        "total": 50,
+        "available": 50,
+        "reserved": 0,
+        "sold": 0,
+        "pendingOrders": 0,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "03_order_timeout_close_and_delayed_out_of_order_callback",
+    "passed": true,
+    "details": {
+      "orderNo": "ORD256017176505356288",
+      "callbackAck": {
+        "paymentNo": "PAY_LATE_ORD256017176505356288",
+        "orderNo": "ORD256017176505356288",
+        "paymentStatus": "LATE_REFUND_REQUIRED",
+        "orderStatus": "EXPIRED",
+        "idempotentDuplicate": false,
+        "lateRefundTriggered": true
+      },
+      "invariants": {
+        "total": 20,
+        "available": 20,
+        "reserved": 0,
+        "sold": 0,
+        "pendingOrders": 0,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "04_app_instance_hard_kill_and_failover",
+    "passed": true,
+    "details": {
+      "sessionId": 287,
+      "totalRequests": 42,
+      "accepted202": 41,
+      "persistedInDb": 41,
+      "instancesServed": [
+        "app-1",
+        "app-2",
+        "app-3"
+      ],
+      "invariants": {
+        "total": 200,
+        "available": 159,
+        "reserved": 41,
+        "sold": 0,
+        "pendingOrders": 41,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "05_redis_restart_flush_and_reconciliation_auto_repair",
+    "passed": true,
+    "details": {
+      "sessionId": 288,
+      "driftSessionId": 289,
+      "detectedIssues": [
+        "ORPHAN_REDIS_RESERVATION",
+        "REDIS_MYSQL_STOCK_DRIFT"
+      ],
+      "repairedStock": 50,
+      "repairedDriftStock": 60,
+      "orphanLeft": 0,
+      "postFlushRushCode": 202,
+      "postFlushRedisStock": 48,
+      "invariants": {
+        "total": 50,
+        "available": 48,
+        "reserved": 2,
+        "sold": 0,
+        "pendingOrders": 2,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "06_rabbitmq_duplicate_redelivery_and_broker_restart_rollback",
+    "passed": true,
+    "details": {
+      "sessionId": 290,
+      "afterDupRedelivery": {
+        "total": 30,
+        "available": 28,
+        "reserved": 2,
+        "sold": 0,
+        "pendingOrders": 2,
+        "soldOrders": 0
+      },
+      "codeWhileMqDown": 503,
+      "redisStockAfterRollback": 28,
+      "codeAfterMqRestart": 202,
+      "finalInvariants": {
+        "total": 30,
+        "available": 27,
+        "reserved": 3,
+        "sold": 0,
+        "pendingOrders": 3,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "07_mysql_brief_pause_consumer_retry_zero_lost_orders",
+    "passed": true,
+    "details": {
+      "sessionId": 291,
+      "acceptedDuringMysqlPause": 5,
+      "allAcceptedPersisted": true,
+      "dbReadCodeWhilePaused": 0,
+      "invariantsAfterUnpause": {
+        "total": 40,
+        "available": 35,
+        "reserved": 5,
+        "sold": 0,
+        "pendingOrders": 5,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "07b_network_timeout_and_idempotent_retry",
+    "passed": true,
+    "details": {
+      "sessionId": 292,
+      "attempt1Code": 0,
+      "attempt2Code": 200,
+      "attempt3Code": 200,
+      "orderNo": "ORD256017550662438912",
+      "dbOrderCount": 1,
+      "invariants": {
+        "total": 20,
+        "available": 18,
+        "reserved": 2,
+        "sold": 0,
+        "pendingOrders": 2,
+        "soldOrders": 0
+      }
+    }
+  },
+  {
+    "test": "08_mysql_online_backup_checksum_and_restore_verification",
+    "passed": true,
+    "details": {
+      "backupFile": "/mnt/d/scenic-ticketing-system/backups/scenic_ticketing_20261208_192223.sql.gz",
+      "origOrders": 1000856,
+      "restoredOrders": 1000856
+    }
+  },
+  {
+    "test": "09_post_fault_full_reconciliation_clean",
+    "passed": true,
+    "details": {
+      "runNo": "REC256017754161688576",
+      "status": "CLEAN",
+      "sessionsChecked": 272,
+      "issuesFound": 0,
+      "issuesRepaired": 0
+    }
+  }
+]

@@ -1,0 +1,821 @@
+{
+  "generatedAt": "2026-12-10T12:48:22.884066",
+  "benchmarks": [
+    {
+      "name": "01a_baseline_spots_3inst",
+      "script": "01_single_endpoint_baseline.js",
+      "exitCode": 0,
+      "elapsedSec": 17.26,
+      "totalRequests": 55910,
+      "actualRps": 3653.7,
+      "p50Ms": 95.62,
+      "p95Ms": 208.45,
+      "p99Ms": 275.67,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 2
+    },
+    {
+      "name": "01b_baseline_sessions_1inst",
+      "script": "01_single_endpoint_baseline.js",
+      "exitCode": 0,
+      "elapsedSec": 16.69,
+      "totalRequests": 73094,
+      "actualRps": 4872.2,
+      "p50Ms": 9.55,
+      "p95Ms": 49.83,
+      "p99Ms": 77.93,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 2
+    },
+    {
+      "name": "01c_baseline_sessions_3inst",
+      "script": "01_single_endpoint_baseline.js",
+      "exitCode": 0,
+      "elapsedSec": 16.89,
+      "totalRequests": 72313,
+      "actualRps": 4809.6,
+      "p50Ms": 19.47,
+      "p95Ms": 61.76,
+      "p99Ms": 88.65,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 2
+    },
+    {
+      "name": "01d_baseline_orders_1M_table_3inst",
+      "script": "01_single_endpoint_baseline.js",
+      "exitCode": 0,
+      "elapsedSec": 17.33,
+      "totalRequests": 22373,
+      "actualRps": 1489.9,
+      "p50Ms": 36.85,
+      "p95Ms": 108.99,
+      "p99Ms": 167.12,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 2
+    },
+    {
+      "name": "01e_baseline_rush_1inst",
+      "script": "01_single_endpoint_baseline.js",
+      "exitCode": 0,
+      "elapsedSec": 21.31,
+      "totalRequests": 2900,
+      "actualRps": 147.7,
+      "p50Ms": 335.21,
+      "p95Ms": 15001.5,
+      "p99Ms": 15004.44,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 450,
+      "unexpectedErrorRatePct": 15.5172,
+      "businessRejections": 0,
+      "telemetrySamples": 3,
+      "dbDrain": {
+        "drainElapsedSec": 202.18,
+        "drainTimedOut": true,
+        "remainingQueue": {
+          "ready": 2303,
+          "unacked": 90
+        },
+        "persistedOrders": 211,
+        "dbPersistThroughputOrdersPerSec": 1.0,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "295\t5000\t4789\t211\t0"
+        ]
+      }
+    },
+    {
+      "name": "01f_baseline_rush_3inst",
+      "script": "01_single_endpoint_baseline.js",
+      "exitCode": 0,
+      "elapsedSec": 19.11,
+      "totalRequests": 19026,
+      "actualRps": 1088.4,
+      "p50Ms": 3.75,
+      "p95Ms": 86.59,
+      "p99Ms": 127.75,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 76,
+      "unexpectedErrorRatePct": 0.3995,
+      "businessRejections": 13950,
+      "telemetrySamples": 3,
+      "dbDrain": {
+        "drainElapsedSec": 201.34,
+        "drainTimedOut": true,
+        "remainingQueue": {
+          "ready": 7303,
+          "unacked": 90
+        },
+        "persistedOrders": 0,
+        "dbPersistThroughputOrdersPerSec": 0.0,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "296\t5000\t5000\t0\t0"
+        ]
+      }
+    },
+    {
+      "name": "02_hot_rush_1000rps_run1",
+      "script": "03_hot_rush_sale.js",
+      "exitCode": 0,
+      "elapsedSec": 26.04,
+      "totalRequests": 12001,
+      "actualRps": 490.3,
+      "p50Ms": 2.55,
+      "p95Ms": 10.46,
+      "p99Ms": 16.83,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": 16.83,
+      "rushAcceptedCount": 3000,
+      "rushSoldOutCount": 8981,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 20,
+      "unexpectedErrorRatePct": 0.1667,
+      "businessRejections": 8981,
+      "telemetrySamples": 4,
+      "dbDrain": {
+        "drainElapsedSec": 207.8,
+        "drainTimedOut": true,
+        "remainingQueue": {
+          "ready": 9679,
+          "unacked": 90
+        },
+        "persistedOrders": 0,
+        "dbPersistThroughputOrdersPerSec": 0.0,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "297\t3000\t3000\t0\t0"
+        ]
+      }
+    },
+    {
+      "name": "02_hot_rush_1000rps_run2",
+      "script": "03_hot_rush_sale.js",
+      "exitCode": 0,
+      "elapsedSec": 13.57,
+      "totalRequests": 12001,
+      "actualRps": 999.9,
+      "p50Ms": 3.22,
+      "p95Ms": 12.7,
+      "p99Ms": 16.64,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": 16.64,
+      "rushAcceptedCount": 3000,
+      "rushSoldOutCount": 9001,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 9001,
+      "telemetrySamples": 2,
+      "dbDrain": {
+        "drainElapsedSec": 131.81,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 3000,
+        "dbPersistThroughputOrdersPerSec": 22.8,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "298\t3000\t0\t3000\t0"
+        ]
+      }
+    },
+    {
+      "name": "02_hot_rush_1000rps_run3",
+      "script": "03_hot_rush_sale.js",
+      "exitCode": 0,
+      "elapsedSec": 13.4,
+      "totalRequests": 12000,
+      "actualRps": 999.8,
+      "p50Ms": 2.84,
+      "p95Ms": 12.3,
+      "p99Ms": 21.29,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": 21.29,
+      "rushAcceptedCount": 3000,
+      "rushSoldOutCount": 9000,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 9000,
+      "telemetrySamples": 2,
+      "dbDrain": {
+        "drainElapsedSec": 33.79,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 3000,
+        "dbPersistThroughputOrdersPerSec": 88.8,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "299\t3000\t0\t3000\t0"
+        ]
+      }
+    },
+    {
+      "name": "03_mixed_70_20_10_run1",
+      "script": "02_mixed_workload.js",
+      "exitCode": 0,
+      "elapsedSec": 23.28,
+      "totalRequests": 57990,
+      "actualRps": 2804.3,
+      "p50Ms": 31.48,
+      "p95Ms": 117.68,
+      "p99Ms": 204.43,
+      "queryP99Ms": 182.13,
+      "rushAcceptP99Ms": 288.07,
+      "rushAcceptedCount": 5975,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 20,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 3,
+      "dbDrain": {
+        "drainElapsedSec": 51.87,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 8377,
+        "dbPersistThroughputOrdersPerSec": 161.5,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "300\t2000\t328\t1672\t0",
+          "301\t2000\t331\t1669\t0",
+          "302\t2000\t330\t1670\t0",
+          "303\t2000\t319\t1681\t0",
+          "304\t2000\t335\t1665\t0"
+        ]
+      }
+    },
+    {
+      "name": "03_mixed_70_20_10_run2",
+      "script": "02_mixed_workload.js",
+      "exitCode": 0,
+      "elapsedSec": 22.95,
+      "totalRequests": 63528,
+      "actualRps": 3058.6,
+      "p50Ms": 11.44,
+      "p95Ms": 56.44,
+      "p99Ms": 92.3,
+      "queryP99Ms": 75.24,
+      "rushAcceptP99Ms": 141.26,
+      "rushAcceptedCount": 6000,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 59,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 3,
+      "dbDrain": {
+        "drainElapsedSec": 84.51,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 8831,
+        "dbPersistThroughputOrdersPerSec": 104.5,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "305\t2000\t244\t1756\t0",
+          "306\t2000\t253\t1747\t0",
+          "307\t2000\t246\t1754\t0",
+          "308\t2000\t241\t1759\t0",
+          "309\t2000\t244\t1756\t0"
+        ]
+      }
+    },
+    {
+      "name": "03_mixed_70_20_10_run3",
+      "script": "02_mixed_workload.js",
+      "exitCode": 0,
+      "elapsedSec": 22.89,
+      "totalRequests": 63957,
+      "actualRps": 3089.7,
+      "p50Ms": 8.95,
+      "p95Ms": 53.65,
+      "p99Ms": 84.03,
+      "queryP99Ms": 59.65,
+      "rushAcceptP99Ms": 112.36,
+      "rushAcceptedCount": 6000,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 16,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 3,
+      "dbDrain": {
+        "drainElapsedSec": 85.92,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 8849,
+        "dbPersistThroughputOrdersPerSec": 103.0,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "310\t2000\t230\t1770\t0",
+          "311\t2000\t236\t1764\t0",
+          "312\t2000\t232\t1768\t0",
+          "313\t2000\t233\t1767\t0",
+          "314\t2000\t236\t1764\t0"
+        ]
+      }
+    },
+    {
+      "name": "04_step_ramp_to_10000rps",
+      "script": "04_step_ramp.js",
+      "exitCode": 0,
+      "elapsedSec": 63.09,
+      "totalRequests": 211166,
+      "actualRps": 3515.2,
+      "p50Ms": 14.55,
+      "p95Ms": 64.59,
+      "p99Ms": 98.05,
+      "queryP99Ms": 95.87,
+      "rushAcceptP99Ms": 103.44,
+      "rushAcceptedCount": 0,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 52719,
+      "telemetrySamples": 8,
+      "dbDrain": {
+        "drainElapsedSec": 103.59,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 10000,
+        "dbPersistThroughputOrdersPerSec": 96.5,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "315\t2000\t0\t2000\t0",
+          "316\t2000\t0\t2000\t0",
+          "317\t2000\t0\t2000\t0",
+          "318\t2000\t0\t2000\t0",
+          "319\t2000\t0\t2000\t0"
+        ]
+      }
+    },
+    {
+      "name": "05_soak_stability_90s",
+      "script": "02_mixed_workload.js",
+      "exitCode": 0,
+      "elapsedSec": 92.17,
+      "totalRequests": 170071,
+      "actualRps": 1889.6,
+      "p50Ms": 4.43,
+      "p95Ms": 38.93,
+      "p99Ms": 62.85,
+      "queryP99Ms": 16.68,
+      "rushAcceptP99Ms": 99.73,
+      "rushAcceptedCount": 13459,
+      "rushSoldOutCount": 4542,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 18,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 11355,
+      "telemetrySamples": 11,
+      "dbDrain": {
+        "drainElapsedSec": 195.99,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 20018,
+        "dbPersistThroughputOrdersPerSec": 102.1,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "320\t4000\t0\t4000\t0",
+          "321\t4000\t0\t4000\t0",
+          "322\t4000\t0\t4000\t0",
+          "323\t4000\t0\t4000\t0",
+          "324\t4000\t0\t4000\t0"
+        ]
+      }
+    },
+    {
+      "name": "06_fault_recovery_under_load",
+      "script": "06_fault_recovery_load.js",
+      "exitCode": 0,
+      "elapsedSec": 37.05,
+      "totalRequests": 8417,
+      "actualRps": 240.3,
+      "p50Ms": 4.27,
+      "p95Ms": 56.46,
+      "p99Ms": 2002.29,
+      "queryP99Ms": null,
+      "rushAcceptP99Ms": null,
+      "rushAcceptedCount": 3254,
+      "rushSoldOutCount": 0,
+      "payCompletedCount": 0,
+      "cancelCompletedCount": 0,
+      "refundCompletedCount": 0,
+      "unexpectedErrors": 0,
+      "unexpectedErrorRatePct": 0.0,
+      "businessRejections": 0,
+      "telemetrySamples": 5,
+      "dbDrain": {
+        "drainElapsedSec": 86.69,
+        "drainTimedOut": false,
+        "remainingQueue": {
+          "ready": 0,
+          "unacked": 0
+        },
+        "persistedOrders": 3254,
+        "dbPersistThroughputOrdersPerSec": 37.5,
+        "stockConservationViolations": 0,
+        "sessionRows": [
+          "325\t5000\t1746\t3254\t0"
+        ]
+      }
+    }
+  ],
+  "postBenchmarkReconciliation": {
+    "runNo": "REC256643179292405760",
+    "triggerType": "MANUAL",
+    "status": "REPAIRED",
+    "sessionsChecked": 272,
+    "ordersChecked": 85726,
+    "issuesFound": 27,
+    "issuesRepaired": 27,
+    "issues": [
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841801928705",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841839673345",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841852252161",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841873223681",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841885814785",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841906786305",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841915166721",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841957117953",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642841999052801",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842003255297",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842015834113",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842040999937",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842066161665",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842087133185",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842124886017",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842175213569",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842179411969",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842187800577",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842204581889",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842221355009",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842233937921",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842271690753",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842351378433",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842393325569",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842418487297",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "STALE_REDIS_INFLIGHT_MARKER",
+        "severity": "LOW",
+        "resourceId": "RSV256642842519146497",
+        "detail": {
+          "sessionId": 325,
+          "quantity": 1
+        },
+        "repaired": true,
+        "resourceType": "RESERVATION"
+      },
+      {
+        "issueType": "REDIS_MYSQL_STOCK_DRIFT",
+        "severity": "MEDIUM",
+        "resourceId": "325",
+        "detail": {
+          "expectedRedisStock": 1746,
+          "dbAvailableStock": 1746,
+          "redisStockBefore": 1758,
+          "inFlightQty": 0
+        },
+        "repaired": true,
+        "resourceType": "TICKET_SESSION"
+      }
+    ],
+    "startedAt": "2026-12-10T04:48:22.143222785Z",
+    "finishedAt": "2026-12-10T04:48:22.810038280Z"
+  }
+}

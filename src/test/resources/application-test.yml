@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ticketing_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=VALUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+
+app:
+  instance-id: test-node
+  worker-id: 1
+  security:
+    jwt-secret: test-jwt-secret-key-for-automated-tests-only-minimum-48-bytes
+    data-encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    payment-webhook-secret: test-webhook-secret-key-at-least-32-bytes
+    admin-bootstrap-username: admin
+    admin-bootstrap-password: AdminTestPassword!2026
+    strict-secret-validation: true
+  rate-limit:
+    enabled: false
+  scheduling:
+    enabled: false

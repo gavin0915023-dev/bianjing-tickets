@@ -1,0 +1,284 @@
+[
+  {
+    "check": "01_unauthenticated_access_blocked_401_and_security_headers",
+    "passed": true,
+    "detail": {
+      "status": 401,
+      "xContentTypeOptions": "nosniff",
+      "xFrameOptions": "DENY"
+    }
+  },
+  {
+    "check": "02_registration_pii_masking_and_no_password_leak",
+    "passed": true,
+    "detail": {
+      "phoneMasked": "136****2372",
+      "role": "USER"
+    }
+  },
+  {
+    "check": "03_rbac_admin_endpoint_enforcement",
+    "passed": true,
+    "detail": {
+      "userStatus": 403,
+      "adminStatus": 200
+    }
+  },
+  {
+    "check": "04_object_level_authorization_idor_and_idcard_masking",
+    "passed": true,
+    "detail": {
+      "idorGet": 403,
+      "idorCancel": 403,
+      "idorPay": 403,
+      "idorRefund": 403,
+      "visitorIdMasked": "110***********1234"
+    }
+  },
+  {
+    "check": "05_sqli_protection_and_input_validation",
+    "passed": true,
+    "detail": {
+      "sqliLogin": 401,
+      "sqliCityFilterStatus": 200,
+      "sqliCityFilterCount": 0,
+      "invalidQuantity": 400
+    }
+  },
+  {
+    "check": "06_payment_hmac_verification_and_replay_attack_blocking",
+    "passed": true,
+    "detail": {
+      "badSig": 401,
+      "validCallback": 200,
+      "replayNonce": 409,
+      "staleTimestamp": 409
+    }
+  },
+  {
+    "check": "07_security_audit_logs_recorded",
+    "passed": true,
+    "detail": {
+      "recentAuditActions": [
+        "ADMIN_CREATE_SESSION",
+        "ADMIN_TRIGGER_RECONCILIATION",
+        "ORDER_CANCEL",
+        "ORDER_CANCEL_IDOR_BLOCKED",
+        "ORDER_READ_IDOR_BLOCKED",
+        "ORDER_REFUND",
+        "ORDER_REFUND_IDOR_BLOCKED",
+        "PAYMENT_CALLBACK_INVALID_SIGNATURE",
+        "PAYMENT_INIT_IDOR_BLOCKED",
+        "PAYMENT_LATE_CALLBACK_COMPENSATED",
+        "USER_LOGIN",
+        "USER_REGISTER"
+      ]
+    }
+  },
+  {
+    "check": "08_distributed_rate_limit_triggers_429",
+    "passed": true,
+    "detail": {
+      "requestsSent": 90,
+      "http429Count": 40,
+      "http403Count": 50
+    }
+  },
+  {
+    "check": "09_no_hardcoded_production_secrets",
+    "passed": true,
+    "detail": {
+      "findings": []
+    }
+  },
+  {
+    "check": "10_dependency_vulnerability_audit_osv",
+    "passed": true,
+    "detail": {
+      "totalRuntimeJars": 126,
+      "osvReachable": true,
+      "vulnerabilities": [
+        {
+          "package": "org.apache.logging.log4j:log4j-api",
+          "version": "2.24.3",
+          "id": "GHSA-qv9r-c865-cp47"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-5v3h-fjv2-54fg"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-9xv2-5v5q-p794"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-f525-44xv-f2qj"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-gcx9-497g-6cp6"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-h3x4-894j-xpx5"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-h792-v28v-ppgr"
+        },
+        {
+          "package": "org.apache.tomcat.embed:tomcat-embed-core",
+          "version": "10.1.55",
+          "id": "GHSA-mqg3-r7h5-24x4"
+        },
+        {
+          "package": "org.springframework:spring-web",
+          "version": "6.2.19",
+          "id": "GHSA-549f-4rpc-3rw9"
+        },
+        {
+          "package": "org.springframework:spring-webmvc",
+          "version": "6.2.19",
+          "id": "GHSA-j9f9-w8pj-32f8"
+        },
+        {
+          "package": "org.springframework:spring-webmvc",
+          "version": "6.2.19",
+          "id": "GHSA-pc63-qcmh-9cmg"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-5gvw-p9qm-jgwh"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-5jmj-h7xm-6q6v"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-cxp5-3px4-pw24"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-gx83-3vf8-gh7j"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-mhm7-754m-9p8w"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-q4xh-88c3-wmh7"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-vvgp-rfg2-7rr6"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-wjgm-6hv5-3cvf"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-databind",
+          "version": "2.21.4",
+          "id": "GHSA-wv8q-qhhj-9h54"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-core",
+          "version": "2.21.4",
+          "id": "GHSA-7hhh-6rmp-j9qf"
+        },
+        {
+          "package": "com.fasterxml.jackson.core:jackson-core",
+          "version": "2.21.4",
+          "id": "GHSA-p6pp-m3f8-5c89"
+        },
+        {
+          "package": "io.netty:netty-handler",
+          "version": "4.1.135.Final",
+          "id": "GHSA-c4c3-7fpv-j4q5"
+        },
+        {
+          "package": "io.netty:netty-handler",
+          "version": "4.1.135.Final",
+          "id": "GHSA-fccg-mwvh-qqg4"
+        },
+        {
+          "package": "io.netty:netty-codec",
+          "version": "4.1.135.Final",
+          "id": "GHSA-558v-64gr-wgg4"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-5m9f-rphj-c435"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-5xwg-cfvj-gff5"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-68mj-5wr7-6fgg"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-6g32-pxv4-2wfj"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-7822-rcf6-97fx"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-93j5-89vc-pph4"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-cqgh-8p3p-mx4m"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-h6w7-qmcm-q6xr"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-jh4v-gfqj-7rhx"
+        },
+        {
+          "package": "com.rabbitmq:amqp-client",
+          "version": "5.25.0",
+          "id": "GHSA-qx7j-jv8m-fppr"
+        },
+        {
+          "package": "org.apache.commons:commons-lang3",
+          "version": "3.17.0",
+          "id": "GHSA-j288-q9x7-2f5v"
+        }
+      ]
+    }
+  }
+]
